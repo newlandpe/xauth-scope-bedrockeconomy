@@ -2,6 +2,13 @@
 
 /*
  *
+ * __  __    _         _   _       ____
+ * \ \/ /   / \  _   _| |_| |__   / ___|  ___ ___  _ __   ___
+ *  \  /   / _ \| | | | __| '_ \  \___ \ / __/ _ \| '_ \ / _ \
+ *  /  \  / ___ \ |_| | |_| | | |  ___) | (_| (_) | |_) |  __/
+ * /_/\_\/_/   \_\__,_|\__|_| |_| |____/ \___\___/| .__/ \___|
+ *                                                |_|
+ *
  * This program is free software: you can redistribute and/or modify
  * it under the terms of the CSSM Unlimited License v2.0.
  *
@@ -12,6 +19,7 @@
  *
  * @author Serhii Cherneha
  * @link https://chernega.eu.org/
+ *
  *
  */
 

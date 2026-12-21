@@ -27,7 +27,7 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\XAuthScope\BedrockEconomy;
 
-use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
 use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
 use Closure;
 use cooldogedev\BedrockEconomy\api\BedrockEconomyAPI;

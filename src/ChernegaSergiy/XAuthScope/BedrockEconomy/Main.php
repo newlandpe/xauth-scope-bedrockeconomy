@@ -19,14 +19,87 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\XAuthScope\BedrockEconomy;
 
-use pocketmine\plugin\PluginBase;
+use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Closure;
+use cooldogedev\BedrockEconomy\api\BedrockEconomyAPI;
+use cooldogedev\BedrockEconomy\BedrockEconomy;
+use cooldogedev\BedrockEconomy\currency\Currency;
+use cooldogedev\BedrockEconomy\database\cache\CacheEntry;
+use cooldogedev\BedrockEconomy\database\cache\GlobalCache;
 
-final class Main extends PluginBase {
+use function is_numeric;
 
-    protected function onEnable(): void {
-        $this->saveDefaultConfig();
-        $scopeConfig = ScopeConfig::fromConfig($this->getConfig());
+final class Main extends ScopePlugin {
 
-        $this->getServer()->getPluginManager()->registerEvents(new ScopeListener($scopeConfig), $this);
+    protected function getDefaultScopes(): array {
+        return [
+            "economy" => "economy",
+            "balance" => "economy:balance",
+            "position" => "economy:position",
+        ];
+    }
+
+    protected function resolveScopes(FetchScopesEvent $event): void {
+        $bedrockEconomy = BedrockEconomy::getInstance();
+        if (!$bedrockEconomy->isReady()) {
+            return;
+        }
+
+        $currency = $bedrockEconomy->getCurrency();
+        $username = $event->getUsername();
+
+        $cached = GlobalCache::ONLINE()->get($username);
+        if ($cached instanceof CacheEntry) {
+            $this->populate($event, $cached->amount, $cached->decimals, $cached->position, $currency);
+            return;
+        }
+
+        $player = $event->getPlayer();
+        $xuid = ($player !== null && $player->getXuid() !== "") ? $player->getXuid() : "__xauth_no_xuid__";
+
+        $event->defer(function (Closure $finish) use ($event, $xuid, $username, $currency): void {
+            BedrockEconomyAPI::CLOSURE()->get(
+                xuid: $xuid,
+                username: $username,
+                onSuccess: function (array $result) use ($event, $currency, $finish): void {
+                    $rawAmount = $result["amount"] ?? 0;
+                    $rawDecimals = $result["decimals"] ?? 0;
+                    $rawPosition = $result["position"] ?? 0;
+
+                    $amount = is_numeric($rawAmount) ? (int) $rawAmount : 0;
+                    $decimals = is_numeric($rawDecimals) ? (int) $rawDecimals : 0;
+                    $position = is_numeric($rawPosition) ? (int) $rawPosition : 0;
+
+                    $this->populate($event, $amount, $decimals, $position, $currency);
+                    $finish();
+                },
+                onError: static function () use ($finish): void {
+                    $finish();
+                },
+            );
+        });
+    }
+
+    private function populate(FetchScopesEvent $event, int $amount, int $decimals, int $position, Currency $currency): void {
+        $balance = $currency->decimals ? $amount + ($decimals / 100) : (float) $amount;
+
+        if ($this->scopes->isRequested($event, "economy")) {
+            $this->scopes->set($event, "economy", [
+                "balance" => $balance,
+                "amount" => $amount,
+                "decimals" => $decimals,
+                "formatted" => $currency->formatter->format($amount, $decimals),
+                "position" => $position,
+                "currency" => [
+                    "name" => $currency->name,
+                    "code" => $currency->code,
+                    "symbol" => $currency->symbol,
+                ],
+            ]);
+        }
+
+        $this->scopes->set($event, "balance", $balance);
+        $this->scopes->set($event, "position", $position);
     }
 }

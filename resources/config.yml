@@ -1,0 +1,11 @@
+# Configure which OAuth2 scopes are exposed by XAuthBedrockEconomy.
+scopes:
+  economy:
+    enabled: true
+    name: "economy"
+  balance:
+    enabled: true
+    name: "economy:balance"
+  position:
+    enabled: true
+    name: "economy:position"

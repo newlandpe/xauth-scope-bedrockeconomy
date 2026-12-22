@@ -25,10 +25,10 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\XAuthScope\BedrockEconomy;
+namespace Newlandpe\XAuthScope\BedrockEconomy;
 
-use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
-use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Newlandpe\XAuth\Presentation\Scope\ScopePlugin;
+use Newlandpe\XAuth\Domain\Event\FetchScopesEvent;
 use Closure;
 use cooldogedev\BedrockEconomy\api\BedrockEconomyAPI;
 use cooldogedev\BedrockEconomy\BedrockEconomy;

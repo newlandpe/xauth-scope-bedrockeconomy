@@ -1,8 +1,8 @@
 name: XAuthBedrockEconomy
 version: 1.0.0
-main: ChernegaSergiy\XAuthScope\BedrockEconomy\Main
+main: Newlandpe\XAuthScope\BedrockEconomy\Main
 api: 5.0.0
 author: ChernegaSergiy
 description: "XAuth Plugin Scope Provider bridge for BedrockEconomy."
-website: https://github.com/xauth-ecosystem/xauth-scope-bedrockeconomy
+website: https://github.com/newlandpe/xauth-scope-bedrockeconomy
 depend: ["XAuth", "BedrockEconomy"]

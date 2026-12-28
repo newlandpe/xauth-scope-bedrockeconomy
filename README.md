@@ -42,6 +42,8 @@ scopes:
 
 ## Installation
 
+Install the BedrockEconomy scope extension on your server by following these steps:
+
 1. Ensure `XAuth` and `BedrockEconomy` are installed on your server.
 2. Place `XAuthBedrockEconomy.phar` into your `plugins/` directory.
 3. Restart the server and adjust `plugin_data/XAuthBedrockEconomy/config.yml` if needed.

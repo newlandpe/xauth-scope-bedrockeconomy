@@ -1,6 +1,4 @@
-<img src=".github/logo.png" align="right" width="128" alt="XAuth logo">
-
-# XAuthBedrockEconomy
+# <img src=".github/logo.png" align="right" width="128" alt="XAuth logo">XAuthBedrockEconomy
 
 [![Build](https://github.com/newlandpe/xauth-scope-bedrockeconomy/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/xauth-scope-bedrockeconomy/actions/workflows/build.yml)
 
